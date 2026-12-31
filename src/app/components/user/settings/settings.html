@@ -1,32 +1,41 @@
-<div class="form" [formGroup]="form">
-  <p-fluid>
+@if (!dialog) {
+  <h2>Settings</h2>
+}
 
-    <app-user-profile [iconOnly]="true"></app-user-profile>
+@if (dialog || userEngine.$signedInUser()) {
+  <div class="form" [class.page]="!dialog" [formGroup]="form">
+    <p-fluid>
 
-    <p-inputgroup>
-      <p-float-label variant="in">
-        <input pInputText type="text" [autocomplete]="false" formControlName="firstName">
-        <label>First Name</label>
-      </p-float-label>
-    </p-inputgroup>
+      <app-user-profile [iconOnly]="true"></app-user-profile>
 
-    <p-inputgroup>
-      <p-float-label variant="in">
-        <input pInputText type="text" [autocomplete]="false" formControlName="lastName">
-        <label>Last Name</label>
-      </p-float-label>
-    </p-inputgroup>
+      <p-inputgroup>
+        <p-float-label variant="in">
+          <input pInputText type="text" [autocomplete]="false" formControlName="firstName">
+          <label>First Name</label>
+        </p-float-label>
+      </p-inputgroup>
 
-    <p-divider></p-divider>
+      <p-inputgroup>
+        <p-float-label variant="in">
+          <input pInputText type="text" [autocomplete]="false" formControlName="lastName">
+          <label>Last Name</label>
+        </p-float-label>
+      </p-inputgroup>
 
-    <p-inputgroup>
-      <p-float-label variant="in">
-        <input pInputText type="email" [autocomplete]="false" formControlName="email">
-        <label>Email</label>
-      </p-float-label>
-    </p-inputgroup>
+      <p-divider></p-divider>
 
-    <p-button label="Update" (click)="updateUser()"></p-button>
+      <p-inputgroup>
+        <p-float-label variant="in">
+          <input pInputText type="email" [autocomplete]="false" formControlName="email">
+          <label>Email</label>
+        </p-float-label>
+      </p-inputgroup>
 
-  </p-fluid>
-</div>
+      <p-button label="Update" [disabled]="!$user()" (click)="updateUser()"></p-button>
+      <p role="status">{{ $saved() }}</p>
+
+    </p-fluid>
+  </div>
+} @else if (userEngine.$signedInUser() === null) {
+  <p class="log-in">Log in with the button at the top right to change your settings.</p>
+}

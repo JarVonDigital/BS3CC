@@ -46,6 +46,7 @@ const pages = [
   ['/', 'BS3CC | Create, organize, and stay consistent with your spiritual goals', 'app-bible-reading .picker'],
   ['/gems', 'BS3CC | Community Gems', 'app-community-gems'],
   ['/schedule', 'BS3CC | Schedule Creator', 'app-schedule-creator button'],
+  ['/settings', 'BS3CC | Settings', 'app-settings .log-in'],
 ];
 for (const [path, title, part] of pages) {
   for (const width of [1280, 390]) {
