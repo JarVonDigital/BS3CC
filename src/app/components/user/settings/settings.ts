@@ -1,4 +1,4 @@
-import {Component, effect, inject} from '@angular/core';
+import {Component, effect, inject, signal} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {UserEngine} from '../../../services/user.engine';
 import {InputText} from 'primeng/inputtext';
@@ -7,8 +7,8 @@ import {InputGroup} from 'primeng/inputgroup';
 import {FloatLabel} from 'primeng/floatlabel';
 import {Button} from 'primeng/button';
 import {Divider} from 'primeng/divider';
-import {toSignal} from '@angular/core/rxjs-interop';
-import {from} from 'rxjs';
+import {toObservable, toSignal} from '@angular/core/rxjs-interop';
+import {catchError, of, switchMap} from 'rxjs';
 import {UserProfile} from '../user-profile/user-profile';
 import { DynamicDialogRef} from 'primeng/dynamicdialog';
 
@@ -29,9 +29,15 @@ import { DynamicDialogRef} from 'primeng/dynamicdialog';
 })
 export class Settings {
   private fb = inject(FormBuilder);
-  private dialog = inject(DynamicDialogRef);
+  /** Only there when the settings are open as a pop-up, not on their own page. */
+  protected dialog = inject(DynamicDialogRef, {optional: true});
   userEngine = inject(UserEngine);
-  $user = toSignal(from(this.userEngine.$user()), {initialValue: {} as any});
+  /** Follows the login, which on the settings page finishes after the page has opened. */
+  $user = toSignal(
+    toObservable(this.userEngine.$user).pipe(switchMap(user => user.catch(() => null)), catchError(() => of(null))),
+    {initialValue: null as any}
+  );
+  $saved = signal<'' | 'Saved.' | 'That did not save. Please try again.'>('');
 
   /**
    * A reactive form group that is used to manage and validate user input fields.
@@ -68,7 +74,16 @@ export class Settings {
   })
 
   async updateUser() {
-    await this.userEngine.updateUser(this.form.getRawValue() as any)
-    this.dialog.close()
+    // Saving before the details are here would replace them with nothing.
+    if (!this.$user()) return;
+    this.$saved.set('');
+    try {
+      await this.userEngine.updateUser(this.form.getRawValue() as any)
+      this.$saved.set('Saved.');
+      this.dialog?.close()
+    } catch (err) {
+      console.log(err);
+      this.$saved.set('That did not save. Please try again.');
+    }
   }
 }

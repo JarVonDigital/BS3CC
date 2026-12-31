@@ -1,5 +1,13 @@
 :host {
+  h2, .log-in {
+    margin: 1rem;
+  }
+
   .form {
+    &.page {
+      margin: 1rem;
+    }
+
     p-fluid {
       display: flex;
       flex-direction: column;
