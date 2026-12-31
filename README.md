@@ -46,13 +46,13 @@ ng test
 
 ## Running end-to-end tests
 
-For end-to-end (e2e) testing, run:
+`npm run test:site` opens every page of the built site in Chrome with the database blocked. Build first:
 
 ```bash
-ng e2e
+npm run build && npm run test:site
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+GitHub runs the unit tests, the build and `test:site` on every pull request (`.github/workflows/checks.yml`).
 
 ## Additional Resources
 

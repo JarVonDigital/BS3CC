@@ -7,7 +7,8 @@
     "start:local": "ng serve --host 0.0.0.0",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "test:site": "node --test tests/site.test.mjs"
   },
   "prettier": {
     "overrides": [
@@ -53,6 +54,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "playwright-core": "^1.66.1",
     "typescript": "~5.8.2"
   }
 }
